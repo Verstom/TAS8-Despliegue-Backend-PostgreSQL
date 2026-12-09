@@ -1,63 +1,63 @@
-﻿# PrÃ¡ctica TAS8: Despliegue de backend con PostgreSQL, pgAdmin, Docker Compose y Multi-stage Builds
+# Práctica TAS8: Despliegue de backend con PostgreSQL, pgAdmin, Docker Compose y Multi-stage Builds
 
-**Estudiante:** Luis Anthony Illescas MontalvÃ¡n  
+**Estudiante:** Luis Anthony Illescas Montalván  
 **Asignatura:** Sistemas Operativos / Docker  
 **Actividad:** TAS8  
-**Tiempo de duraciÃ³n:** 120 minutos
+**Tiempo de duración:** 120 minutos
 
-## 1. TÃ­tulo
+## 1. Título
 
-Despliegue de una aplicaciÃ³n backend conectada a PostgreSQL utilizando Docker y Docker Compose.
+Despliegue de una aplicación backend conectada a PostgreSQL utilizando Docker y Docker Compose.
 
-## 2. Tiempo de duraciÃ³n
+## 2. Tiempo de duración
 
-La prÃ¡ctica tuvo una duraciÃ³n aproximada de **120 minutos (2 horas)**. Durante ese tiempo preparÃ© la base de datos, configurÃ© pgAdmin, desarrollÃ© y probÃ© el backend, construÃ­ las imÃ¡genes de Docker y subÃ­ los archivos del proyecto a GitHub.
+La práctica tuvo una duración aproximada de **120 minutos (2 horas)**. Durante ese tiempo preparé la base de datos, configuré pgAdmin, desarrollé y probé el backend, construí las imágenes de Docker y subí los archivos del proyecto a GitHub.
 
 ## 3. Fundamentos
 
-En esta prÃ¡ctica trabajÃ© con varias herramientas que permiten ejecutar una aplicaciÃ³n y su base de datos sin tener que instalar todos sus componentes directamente en Windows. Una de ellas fue **Docker**, que sirve para crear y ejecutar contenedores. Un contenedor reÃºne lo necesario para que un programa pueda funcionar y asÃ­ resulta mÃ¡s sencillo ponerlo en marcha en otro equipo.
+En esta práctica trabajé con varias herramientas que permiten ejecutar una aplicación y su base de datos sin tener que instalar todos sus componentes directamente en Windows. Una de ellas fue **Docker**, que sirve para crear y ejecutar contenedores. Un contenedor reúne lo necesario para que un programa pueda funcionar y así resulta más sencillo ponerlo en marcha en otro equipo.
 
-TambiÃ©n utilicÃ© **Docker Compose**, que permite organizar varios servicios desde un solo archivo llamado `docker-compose.yml`. En mi caso lo utilicÃ© para levantar PostgreSQL, pgAdmin y el backend. De esta manera, no tuve que iniciar cada servicio por separado. En ese archivo se indican las imÃ¡genes que se van a utilizar, los puertos, las variables de entorno, las redes y los volÃºmenes.
+También utilicé **Docker Compose**, que permite organizar varios servicios desde un solo archivo llamado `docker-compose.yml`. En mi caso lo utilicé para levantar PostgreSQL, pgAdmin y el backend. De esta manera, no tuve que iniciar cada servicio por separado. En ese archivo se indican las imágenes que se van a utilizar, los puertos, las variables de entorno, las redes y los volúmenes.
 
-La base de datos que utilicÃ© fue **PostgreSQL**. Su funciÃ³n es guardar la informaciÃ³n de la aplicaciÃ³n de forma organizada. Para esta actividad creÃ© una base de datos llamada `tas8_db` y una tabla llamada `productos`, que contiene un identificador, el nombre del producto y su precio. Para revisar la base de datos utilicÃ© **pgAdmin**, que tiene una interfaz grÃ¡fica desde donde pude registrar el servidor, conectarme a PostgreSQL y ejecutar una consulta SQL para crear la tabla.
+La base de datos que utilicé fue **PostgreSQL**. Su función es guardar la información de la aplicación de forma organizada. Para esta actividad creé una base de datos llamada `tas8_db` y una tabla llamada `productos`, que contiene un identificador, el nombre del producto y su precio. Para revisar la base de datos utilicé **pgAdmin**, que tiene una interfaz gráfica desde donde pude registrar el servidor, conectarme a PostgreSQL y ejecutar una consulta SQL para crear la tabla.
 
-Otro concepto importante fueron los **volÃºmenes**. Estos permiten conservar los datos aunque se detenga o se vuelva a crear un contenedor. Por ejemplo, el volumen de PostgreSQL mantiene la informaciÃ³n de la base de datos. TambiÃ©n configurÃ© una red para que los servicios pudieran comunicarse entre sÃ­. Dentro de Docker Compose, el backend se conecta al servicio de PostgreSQL usando el nombre `postgres` y el puerto interno `5432`.
+Otro concepto importante fueron los **volúmenes**. Estos permiten conservar los datos aunque se detenga o se vuelva a crear un contenedor. Por ejemplo, el volumen de PostgreSQL mantiene la información de la base de datos. También configuré una red para que los servicios pudieran comunicarse entre sí. Dentro de Docker Compose, el backend se conecta al servicio de PostgreSQL usando el nombre `postgres` y el puerto interno `5432`.
 
-Para desarrollar el backend utilicÃ© **Node.js**, junto con Express y el paquete `pg`. Express me permitiÃ³ crear las rutas para consultar, registrar, actualizar y eliminar productos. El paquete `pg` se encarga de conectar la aplicaciÃ³n con PostgreSQL. AdemÃ¡s, utilicÃ© un archivo `.env` para guardar valores de configuraciÃ³n, como el nombre de la base de datos y las credenciales. Este archivo no se debe publicar en GitHub cuando contiene contraseÃ±as; por eso agreguÃ© `.env` al `.gitignore` y preparÃ© un archivo `.env.example` como referencia.
+Para desarrollar el backend utilicé **Node.js**, junto con Express y el paquete `pg`. Express me permitió crear las rutas para consultar, registrar, actualizar y eliminar productos. El paquete `pg` se encarga de conectar la aplicación con PostgreSQL. Además, utilicé un archivo `.env` para guardar valores de configuración, como el nombre de la base de datos y las credenciales. Este archivo no se debe publicar en GitHub cuando contiene contraseñas; por eso agregué `.env` al `.gitignore` y preparé un archivo `.env.example` como referencia.
 
-Finalmente, investiguÃ© y apliquÃ© la construcciÃ³n **multi-stage** de Docker. Esta tÃ©cnica permite separar la etapa donde se preparan las dependencias de la etapa que ejecuta la aplicaciÃ³n. AsÃ­ se puede evitar llevar a la imagen final archivos que no hacen falta. En esta prÃ¡ctica comparÃ© una imagen de una sola etapa con otra de varias etapas. La diferencia de tamaÃ±o fue pequeÃ±a, pero pude comprobar cÃ³mo se organiza esta forma de construir imÃ¡genes.
+Finalmente, investigué y apliqué la construcción **multi-stage** de Docker. Esta técnica permite separar la etapa donde se preparan las dependencias de la etapa que ejecuta la aplicación. Así se puede evitar llevar a la imagen final archivos que no hacen falta. En esta práctica comparé una imagen de una sola etapa con otra de varias etapas. La diferencia de tamaño fue pequeña, pero pude comprobar cómo se organiza esta forma de construir imágenes.
 
 ![Esquema de los servicios utilizados](evidencias/11_compose_backend.png)
 
-**Figura 3-1.** ConfiguraciÃ³n de los servicios de PostgreSQL, pgAdmin y backend en Docker Compose.
+**Figura 3-1.** Configuración de los servicios de PostgreSQL, pgAdmin y backend en Docker Compose.
 
 ## 4. Conocimientos previos
 
-Para realizar esta prÃ¡ctica necesitÃ© tener conocimientos bÃ¡sicos sobre:
+Para realizar esta práctica necesité tener conocimientos básicos sobre:
 
 - Uso de la terminal de Windows y de Visual Studio Code.
 - Manejo de archivos y carpetas de un proyecto.
-- Comandos bÃ¡sicos de Docker.
+- Comandos básicos de Docker.
 - Uso de Docker Compose para levantar servicios.
-- Conceptos bÃ¡sicos de bases de datos y consultas SQL.
-- Funcionamiento de una aplicaciÃ³n backend y sus rutas.
+- Conceptos básicos de bases de datos y consultas SQL.
+- Funcionamiento de una aplicación backend y sus rutas.
 - Uso de variables de entorno mediante archivos `.env`.
-- Comandos bÃ¡sicos de Git y GitHub para guardar y compartir el proyecto.
+- Comandos básicos de Git y GitHub para guardar y compartir el proyecto.
 
 ## 5. Objetivos a alcanzar
 
 - Crear una base de datos PostgreSQL y administrarla desde pgAdmin.
-- Configurar volÃºmenes y una red para los servicios.
-- Crear un backend que permita realizar las operaciones bÃ¡sicas de un CRUD.
+- Configurar volúmenes y una red para los servicios.
+- Crear un backend que permita realizar las operaciones básicas de un CRUD.
 - Construir una imagen Docker para el backend.
 - Levantar los servicios utilizando Docker Compose.
 - Comprobar que el backend pueda conectarse a PostgreSQL.
-- Aplicar una construcciÃ³n multi-stage y comparar el tamaÃ±o de las imÃ¡genes.
-- Guardar el proyecto en un repositorio de GitHub sin publicar las contraseÃ±as del archivo `.env`.
+- Aplicar una construcción multi-stage y comparar el tamaño de las imágenes.
+- Guardar el proyecto en un repositorio de GitHub sin publicar las contraseñas del archivo `.env`.
 
 ## 6. Equipo necesario
 
-- Computador portÃ¡til ASUS con Windows.
+- Computador portátil ASUS con Windows.
 - Docker Desktop.
 - Visual Studio Code.
 - Node.js y npm.
@@ -68,44 +68,44 @@ Para realizar esta prÃ¡ctica necesitÃ© tener conocimientos bÃ¡sicos sobre:
 
 ## 7. Material de apoyo
 
-- GuÃ­a de la actividad TAS8 proporcionada por el docente.
-- DocumentaciÃ³n oficial de Docker: https://docs.docker.com/
-- DocumentaciÃ³n de Docker Compose: https://docs.docker.com/compose/
-- DocumentaciÃ³n oficial de PostgreSQL: https://www.postgresql.org/docs/
-- DocumentaciÃ³n de pgAdmin: https://www.pgadmin.org/docs/
-- DocumentaciÃ³n de Node.js: https://nodejs.org/docs/
+- Guía de la actividad TAS8 proporcionada por el docente.
+- Documentación oficial de Docker: https://docs.docker.com/
+- Documentación de Docker Compose: https://docs.docker.com/compose/
+- Documentación oficial de PostgreSQL: https://www.postgresql.org/docs/
+- Documentación de pgAdmin: https://www.pgadmin.org/docs/
+- Documentación de Node.js: https://nodejs.org/docs/
 
 ## 8. Procedimiento
 
-### Paso 1. PreparaciÃ³n de la carpeta del proyecto
+### Paso 1. Preparación de la carpeta del proyecto
 
-Primero abrÃ­ Visual Studio Code y preparÃ© la carpeta `TAS8` dentro de mis documentos. AllÃ­ organicÃ© los archivos del proyecto y creÃ© la carpeta `backend`, donde coloquÃ© el cÃ³digo de la aplicaciÃ³n y sus archivos de configuraciÃ³n.
+Primero abrí Visual Studio Code y preparé la carpeta `TAS8` dentro de mis documentos. Allí organicé los archivos del proyecto y creé la carpeta `backend`, donde coloqué el código de la aplicación y sus archivos de configuración.
 
-### Paso 2. CreaciÃ³n de los servicios de PostgreSQL y pgAdmin
+### Paso 2. Creación de los servicios de PostgreSQL y pgAdmin
 
-DespuÃ©s creÃ© el archivo `docker-compose.yml`. En Ã©l agreguÃ© los servicios de PostgreSQL y pgAdmin, configurÃ© sus puertos y establecÃ­ volÃºmenes para conservar la informaciÃ³n. TambiÃ©n definÃ­ una red para que los servicios pudieran comunicarse.
+Después creé el archivo `docker-compose.yml`. En él agregué los servicios de PostgreSQL y pgAdmin, configuré sus puertos y establecí volúmenes para conservar la información. También definí una red para que los servicios pudieran comunicarse.
 
 ![Archivo de Docker Compose](evidencias/01_creacion_compose.png)
 
-**Figura 8-1.** CreaciÃ³n del archivo `docker-compose.yml` en Visual Studio Code.
+**Figura 8-1.** Creación del archivo `docker-compose.yml` en Visual Studio Code.
 
 ### Paso 3. Ingreso a pgAdmin
 
-Con los servicios levantados, abrÃ­ el navegador y entrÃ© a `http://localhost:5050`. IniciÃ© sesiÃ³n en pgAdmin con el correo configurado y su contraseÃ±a. Una vez dentro, pude observar la pantalla principal de la herramienta.
+Con los servicios levantados, abrí el navegador y entré a `http://localhost:5050`. Inicié sesión en pgAdmin con el correo configurado y su contraseña. Una vez dentro, pude observar la pantalla principal de la herramienta.
 
-![Inicio de sesiÃ³n de pgAdmin](evidencias/02_inicio_pgadmin.png)
+![Inicio de sesión de pgAdmin](evidencias/02_inicio_pgadmin.png)
 
 **Figura 8-2.** Pantalla de acceso a pgAdmin.
 
 ![pgAdmin abierto](evidencias/03_acceso_pgadmin.png)
 
-**Figura 8-3.** Pantalla principal de pgAdmin despuÃ©s de iniciar sesiÃ³n.
+**Figura 8-3.** Pantalla principal de pgAdmin después de iniciar sesión.
 
-### Paso 4. Registro y conexiÃ³n con PostgreSQL
+### Paso 4. Registro y conexión con PostgreSQL
 
-En pgAdmin registrÃ© un nuevo servidor con el nombre `TAS8 PostgreSQL`. En la pestaÃ±a de conexiÃ³n coloquÃ© los datos de PostgreSQL: el servidor, el puerto, la base de datos, el usuario y la contraseÃ±a. DespuÃ©s guardÃ© la configuraciÃ³n y comprobÃ© que el servidor apareciera en el explorador de objetos.
+En pgAdmin registré un nuevo servidor con el nombre `TAS8 PostgreSQL`. En la pestaña de conexión coloqué los datos de PostgreSQL: el servidor, el puerto, la base de datos, el usuario y la contraseña. Después guardé la configuración y comprobé que el servidor apareciera en el explorador de objetos.
 
-![Datos de conexiÃ³n](evidencias/04_configuracion_conexion.png)
+![Datos de conexión](evidencias/04_configuracion_conexion.png)
 
 **Figura 8-4.** Datos utilizados para conectar pgAdmin con PostgreSQL.
 
@@ -113,37 +113,37 @@ En pgAdmin registrÃ© un nuevo servidor con el nombre `TAS8 PostgreSQL`. En la 
 
 **Figura 8-5.** Servidor PostgreSQL registrado en pgAdmin.
 
-### Paso 5. CreaciÃ³n de la base de datos y la tabla
+### Paso 5. Creación de la base de datos y la tabla
 
-Dentro del servidor localicÃ© la base de datos `tas8_db`. Luego abrÃ­ el editor SQL y ejecutÃ© una instrucciÃ³n para crear la tabla `productos`. La tabla quedÃ³ preparada con tres campos: `id`, `nombre` y `precio`. pgAdmin mostrÃ³ un mensaje indicando que la consulta se ejecutÃ³ correctamente.
+Dentro del servidor localicé la base de datos `tas8_db`. Luego abrí el editor SQL y ejecuté una instrucción para crear la tabla `productos`. La tabla quedó preparada con tres campos: `id`, `nombre` y `precio`. pgAdmin mostró un mensaje indicando que la consulta se ejecutó correctamente.
 
 ![Base de datos](evidencias/06_base_datos_creada.png)
 
 **Figura 8-6.** Base de datos `tas8_db` dentro de PostgreSQL.
 
-![CreaciÃ³n de la tabla](evidencias/07_tabla_productos_sql.png)
+![Creación de la tabla](evidencias/07_tabla_productos_sql.png)
 
 **Figura 8-7.** Consulta SQL ejecutada para crear la tabla `productos`.
 
-### Paso 6. PreparaciÃ³n del backend
+### Paso 6. Preparación del backend
 
-En la carpeta `backend` preparÃ© el archivo `app.js`. La aplicaciÃ³n utiliza Express para recibir las solicitudes y el paquete `pg` para comunicarse con PostgreSQL. TambiÃ©n agreguÃ© las rutas necesarias para revisar la conexiÃ³n y trabajar con los productos.
+En la carpeta `backend` preparé el archivo `app.js`. La aplicación utiliza Express para recibir las solicitudes y el paquete `pg` para comunicarse con PostgreSQL. También agregué las rutas necesarias para revisar la conexión y trabajar con los productos.
 
-![CÃ³digo del backend](evidencias/08_codigo_backend.png)
+![Código del backend](evidencias/08_codigo_backend.png)
 
-**Figura 8-8.** Parte del cÃ³digo del backend y configuraciÃ³n de la conexiÃ³n a la base de datos.
+**Figura 8-8.** Parte del código del backend y configuración de la conexión a la base de datos.
 
-### Paso 7. ConfiguraciÃ³n de las variables de entorno
+### Paso 7. Configuración de las variables de entorno
 
-DespuÃ©s preparÃ© las variables de entorno para indicar el puerto de la aplicaciÃ³n y los datos de conexiÃ³n a PostgreSQL. TambiÃ©n creÃ© un archivo `.env.example` para mostrar quÃ© valores necesita el proyecto sin publicar las contraseÃ±as reales.
+Después preparé las variables de entorno para indicar el puerto de la aplicación y los datos de conexión a PostgreSQL. También creé un archivo `.env.example` para mostrar qué valores necesita el proyecto sin publicar las contraseñas reales.
 
 ![Variables de entorno del backend](evidencias/09_variables_backend.png)
 
 **Figura 8-9.** Archivo de variables de entorno utilizado durante las pruebas locales.
 
-### Paso 8. CreaciÃ³n del Dockerfile
+### Paso 8. Creación del Dockerfile
 
-Luego preparÃ© el `Dockerfile` para construir la imagen del backend. Primero utilicÃ© una versiÃ³n de una sola etapa y despuÃ©s modifiquÃ© el archivo para aplicar multi-stage. En esta segunda versiÃ³n separÃ© la instalaciÃ³n de dependencias de la imagen final, copiando a producciÃ³n los archivos necesarios para ejecutar la aplicaciÃ³n.
+Luego preparé el `Dockerfile` para construir la imagen del backend. Primero utilicé una versión de una sola etapa y después modifiqué el archivo para aplicar multi-stage. En esta segunda versión separé la instalación de dependencias de la imagen final, copiando a producción los archivos necesarios para ejecutar la aplicación.
 
 ![Dockerfile multi-stage](evidencias/10_dockerfile_multistage.png)
 
@@ -151,37 +151,37 @@ Luego preparÃ© el `Dockerfile` para construir la imagen del backend. Primero u
 
 ### Paso 9. Agregar el backend a Docker Compose
 
-DespuÃ©s agreguÃ© el servicio `backend` al archivo `docker-compose.yml`. ConfigurÃ© el puerto `3001`, indiquÃ© el archivo de variables de entorno y establecÃ­ la conexiÃ³n con PostgreSQL utilizando el nombre del servicio `postgres`. AsÃ­ los tres servicios quedaron definidos en el mismo archivo.
+Después agregué el servicio `backend` al archivo `docker-compose.yml`. Configuré el puerto `3001`, indiqué el archivo de variables de entorno y establecí la conexión con PostgreSQL utilizando el nombre del servicio `postgres`. Así los tres servicios quedaron definidos en el mismo archivo.
 
 ![Servicio backend en Compose](evidencias/11_compose_backend.png)
 
-**Figura 8-11.** ConfiguraciÃ³n del servicio backend dentro de Docker Compose.
+**Figura 8-11.** Configuración del servicio backend dentro de Docker Compose.
 
-### Paso 10. ConstrucciÃ³n y arranque de los contenedores
+### Paso 10. Construcción y arranque de los contenedores
 
-Desde la terminal de PowerShell, ubicada en la carpeta principal `TAS8`, ejecutÃ©:
+Desde la terminal de PowerShell, ubicada en la carpeta principal `TAS8`, ejecuté:
 
 ```powershell
 docker compose up -d --build
 ```
 
-El comando construyÃ³ la imagen del backend y levantÃ³ los contenedores. DespuÃ©s revisÃ© el estado con `docker ps` y comprobÃ© que los servicios de PostgreSQL, pgAdmin y el backend estuvieran ejecutÃ¡ndose.
+El comando construyó la imagen del backend y levantó los contenedores. Después revisé el estado con `docker ps` y comprobé que los servicios de PostgreSQL, pgAdmin y el backend estuvieran ejecutándose.
 
-### Paso 11. ComprobaciÃ³n de la conexiÃ³n
+### Paso 11. Comprobación de la conexión
 
-Para revisar que el backend pudiera comunicarse con la base de datos abrÃ­ en el navegador:
+Para revisar que el backend pudiera comunicarse con la base de datos abrí en el navegador:
 
 `http://localhost:3001/api/health`
 
-La aplicaciÃ³n respondiÃ³ con el mensaje `{"ok":true,"database":"connected"}`. Esto indicÃ³ que el backend estaba funcionando y que pudo realizar una consulta de prueba a PostgreSQL.
+La aplicación respondió con el mensaje `{"ok":true,"database":"connected"}`. Esto indicó que el backend estaba funcionando y que pudo realizar una consulta de prueba a PostgreSQL.
 
-![ComprobaciÃ³n de conexiÃ³n](evidencias/12_comprobacion_health.png)
+![Comprobación de conexión](evidencias/12_comprobacion_health.png)
 
-**Figura 8-12.** Respuesta del endpoint de salud indicando que la base de datos estÃ¡ conectada.
+**Figura 8-12.** Respuesta del endpoint de salud indicando que la base de datos está conectada.
 
 ### Paso 12. Prueba de las operaciones CRUD
 
-Para comprobar que las rutas funcionaran utilicÃ© PowerShell con `Invoke-RestMethod`. Primero registrÃ© un producto llamado `Laptop ASUS` con un precio de 850. DespuÃ©s actualicÃ© sus datos a `Laptop ASUS VivoBook` y cambiÃ© el precio a 950. Finalmente eliminÃ© el producto y volvÃ­ a consultar la lista, que quedÃ³ vacÃ­a.
+Para comprobar que las rutas funcionaran utilicé PowerShell con `Invoke-RestMethod`. Primero registré un producto llamado `Laptop ASUS` con un precio de 850. Después actualicé sus datos a `Laptop ASUS VivoBook` y cambié el precio a 950. Finalmente eliminé el producto y volví a consultar la lista, que quedó vacía.
 
 ![Producto registrado](evidencias/13_producto_creado.png)
 
@@ -189,52 +189,51 @@ Para comprobar que las rutas funcionaran utilicÃ© PowerShell con `Invoke-RestM
 
 ![Producto actualizado](evidencias/14_producto_actualizado.png)
 
-**Figura 8-14.** Datos del producto despuÃ©s de realizar la actualizaciÃ³n.
+**Figura 8-14.** Datos del producto después de realizar la actualización.
 
 ![Producto eliminado](evidencias/15_producto_eliminado.png)
 
-**Figura 8-15.** Resultado de la operaciÃ³n de eliminaciÃ³n del producto.
+**Figura 8-15.** Resultado de la operación de eliminación del producto.
 
-### Paso 13. ComparaciÃ³n de imÃ¡genes Docker
+### Paso 13. Comparación de imágenes Docker
 
-Para terminar la parte de multi-stage revisÃ© las imÃ¡genes con el comando:
+Para terminar la parte de multi-stage revisé las imágenes con el comando:
 
 ```powershell
 docker images tas8-backend
 ```
 
-En la comparaciÃ³n observÃ© que la imagen de una sola etapa tenÃ­a un tamaÃ±o de contenido de 65 MB, mientras que la versiÃ³n multi-stage tenÃ­a 63.6 MB. La diferencia no fue muy grande, pero la segunda imagen quedÃ³ un poco mÃ¡s ligera.
+En la comparación observé que la imagen de una sola etapa tenía un tamaño de contenido de 65 MB, mientras que la versión multi-stage tenía 63.6 MB. La diferencia no fue muy grande, pero la segunda imagen quedó un poco más ligera.
 
-![ComparaciÃ³n de imÃ¡genes](evidencias/16_comparacion_imagenes.png)
+![Comparación de imágenes](evidencias/16_comparacion_imagenes.png)
 
-**Figura 8-16.** ComparaciÃ³n del tamaÃ±o de las imÃ¡genes de una sola etapa y multi-stage.
+**Figura 8-16.** Comparación del tamaño de las imágenes de una sola etapa y multi-stage.
 
 ### Paso 14. Subida del proyecto a GitHub
 
-Finalmente preparÃ© el repositorio `TAS8-Despliegue-Backend-PostgreSQL` en GitHub. Antes de subir los archivos configurÃ© `.gitignore` para evitar que se publique el archivo `.env` y agreguÃ© `.env.example` como referencia. Luego realicÃ© el commit y ejecutÃ© `git push` para subir el proyecto a la rama `main`.
+Finalmente preparé el repositorio `TAS8-Despliegue-Backend-PostgreSQL` en GitHub. Antes de subir los archivos configuré `.gitignore` para evitar que se publique el archivo `.env` y agregué `.env.example` como referencia. Luego realicé el commit y ejecuté `git push` para subir el proyecto a la rama `main`.
 
 Repositorio: https://github.com/Verstom/TAS8-Despliegue-Backend-PostgreSQL
 
 ![Repositorio de GitHub](evidencias/17_repositorio_github.png)
 
-**Figura 8-17.** Repositorio creado en GitHub para guardar el proyecto de la prÃ¡ctica.
+**Figura 8-17.** Repositorio creado en GitHub para guardar el proyecto de la práctica.
 
 ## 9. Resultados esperados
 
-Al terminar la prÃ¡ctica conseguÃ­ levantar PostgreSQL, pgAdmin y el backend utilizando Docker Compose. TambiÃ©n pude ingresar a pgAdmin, registrar el servidor y crear la tabla `productos`.
+Al terminar la práctica conseguí levantar PostgreSQL, pgAdmin y el backend utilizando Docker Compose. También pude ingresar a pgAdmin, registrar el servidor y crear la tabla `productos`.
 
-La prueba de conexiÃ³n respondiÃ³ correctamente y pude realizar las operaciones de registro, actualizaciÃ³n y eliminaciÃ³n desde PowerShell. DespuÃ©s de eliminar el producto, la consulta de la lista devolviÃ³ un arreglo vacÃ­o, como se esperaba.
+La prueba de conexión respondió correctamente y pude realizar las operaciones de registro, actualización y eliminación desde PowerShell. Después de eliminar el producto, la consulta de la lista devolvió un arreglo vacío, como se esperaba.
 
-TambiÃ©n construÃ­ una imagen con multi-stage y la comparÃ© con la versiÃ³n de una sola etapa. La imagen multi-stage presentÃ³ un tamaÃ±o de contenido ligeramente menor. Por Ãºltimo, subÃ­ los archivos del proyecto a GitHub y dejÃ© fuera el archivo `.env` para no compartir las contraseÃ±as.
+También construí una imagen con multi-stage y la comparé con la versión de una sola etapa. La imagen multi-stage presentó un tamaño de contenido ligeramente menor. Por último, subí los archivos del proyecto a GitHub y dejé fuera el archivo `.env` para no compartir las contraseñas.
 
-En general, la prÃ¡ctica me ayudÃ³ a entender cÃ³mo se pueden ejecutar varios servicios juntos y cÃ³mo un backend puede trabajar con una base de datos dentro de Docker.
+En general, la práctica me ayudó a entender cómo se pueden ejecutar varios servicios juntos y cómo un backend puede trabajar con una base de datos dentro de Docker.
 
-## 10. BibliografÃ­a
+## 10. Bibliografía
 
 - Docker. (s. f.). *Docker documentation*. https://docs.docker.com/
 - Docker. (s. f.). *Docker Compose documentation*. https://docs.docker.com/compose/
 - PostgreSQL Global Development Group. (s. f.). *PostgreSQL documentation*. https://www.postgresql.org/docs/
 - pgAdmin Development Team. (s. f.). *pgAdmin 4 documentation*. https://www.pgadmin.org/docs/
 - OpenJS Foundation. (s. f.). *Node.js documentation*. https://nodejs.org/docs/
-- Material de la asignatura. (2026). *Actividad TAS8: Despliegue de backend con base de datos local*. GuÃ­a proporcionada por el docente.
-
+- Material de la asignatura. (2026). *Actividad TAS8: Despliegue de backend con base de datos local*. Guía proporcionada por el docente.
