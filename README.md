@@ -1,7 +1,7 @@
 # Práctica TAS8: Despliegue de backend con PostgreSQL, pgAdmin, Docker Compose y Multi-stage Builds
 
 **Estudiante:** Luis Anthony Illescas Montalván  
-**Asignatura:** Sistemas Operativos / Docker  
+**Asignatura:** Sistemas Operativos   
 **Actividad:** TAS8  
 **Tiempo de duración:** 120 minutos
 
